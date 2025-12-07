@@ -39,5 +39,6 @@ after making all the steps our project just can work live server. other hands, s
 Benefites of modules:
 
 1: help us avoid naming conflict. Just thing an example we have cart list on cart.js file, then we need to define a another cart variable for another file. we use modul techniq for avaoid naminf conflict. (import {cart as myCart} from data/cart )
+extra => ( import  * as aaa file name  from filepath ) give us the the properties and function in the filse as a object aaa.functionName)
 
 2: dont' worry about order of  files, so better ways of organization for projects

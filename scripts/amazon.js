@@ -1,5 +1,5 @@
 
-import { cart } from "../data/cart.js";//  .. mean  passing the above file, / mean enter a file
+import { cart, addToCart} from "../data/cart.js";//  .. mean  passing the above file, / mean enter a file
 import { products } from "../data/products.js";
 
 // const products = [{
@@ -39,6 +39,11 @@ import { products } from "../data/products.js";
 //     priceCents: 1899
 // }
 // ]; 
+
+
+
+
+
 
 let ProductsHtml ='';
 
@@ -93,16 +98,21 @@ products.forEach((product)=>{
             Add to Cart
           </button>
         </div>`;
-        
-        
 });
 
-
-
-
-
+ 
 document.querySelector('.js-product-grid').
 innerHTML = ProductsHtml;
+
+//bu fonksiyon web sayfasını güncelledeiği için burad akalması daha doğru. Product.js ye almıyoruz
+function updateCartQuantity(){
+     let cartQuantity=0;
+      
+       cart.forEach((Item)=>{
+        cartQuantity += Item.quantity;
+       })
+        document.querySelector('.js-car-quantity').innerHTML = cartQuantity;
+}
 
 //we make interavtive 'add' button
 document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
@@ -112,43 +122,13 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
        //    console.log(button.dataset.productName);
        const productId = button.dataset.productId;  
        
-       //then we have another problem here. We need to check product which is we added to basket is already added to basket or not. if it is in the basket we need to increase it's quantitiy, if it's not  add to basket
+       //then we have another problem here. We need to check product which is we added to basket is already added to basket or not. if it is in the basket we need to increase it's quantitiy, if it's not  add to basket. Into adtoCart Function.
         
-       let matchingItem;
-         cart.forEach(item    => {
-            if(item.productId === productId /*data attriubtes writng by using kebab case in html codes, but here we use camel case*/){
-                    matchingItem = item; 
-            }
-
-       });
-
-
-
-       if(matchingItem){
-        matchingItem.quantity +=1;
-       }
-       else{
-         cart.push({
-        productId: productId,
-            quantity: 1
-       });
-       }
+        addToCart(productId);    
 
        //calculate total product in basket
        
-       let cartQuantity=0;
-      
-       cart.forEach((item)=>{
-        cartQuantity += item.quantity;
-       })
-        document.querySelector('.js-car-quantity').innerHTML = cartQuantity;
-
-       console.log(cartQuantity);
-       
-       
-      
-       console.log(cart);
-
-       
+      updateCartQuantity();
+ 
     });
 });
