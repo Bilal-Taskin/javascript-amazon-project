@@ -132,6 +132,18 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
        });
        }
 
+       //calculate total product in basket
+       
+       let cartQuantity=0;
+      
+       cart.forEach((item)=>{
+        cartQuantity += item.quantity;
+       })
+        document.querySelector('.js-car-quantity').innerHTML = cartQuantity;
+
+       console.log(cartQuantity);
+       
+       
       
        console.log(cart);
 
