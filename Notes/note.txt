@@ -14,3 +14,30 @@ for check git version history we use timline  window which is bottom side of exp
 3-) Data attributtes:
 - is just an html attribute (name=value)
 - data attribute stars with data (data-product-id  = id)
+
+
+
+4-) we take an eror while we create a same name variable in an another file. to solving this problem we use models
+
+Modules:
+İt is basically  contains a variable inside a file
+
+Get a variable out of a file:
+
+1: add type="module" attribute for  <script type="model" src="scripts/amazon.js"></script>
+let's  this file get vairables out of the  other files.
+
+2: export the card from data/cart
+which varibales can access from out of the current files
+
+3: import the cart scripts/amazon
+which varibale can be get value out of the current file 
+
+
+after making all the steps our project just can work live server. other hands, such as chrome html docoument can't work.
+
+Benefites of modules:
+
+1: help us avoid naming conflict. Just thing an example we have cart list on cart.js file, then we need to define a another cart variable for another file. we use modul techniq for avaoid naminf conflict. (import {cart as myCart} from data/cart )
+
+2: dont' worry about order of  files, so better ways of organization for projects

@@ -1,5 +1,5 @@
 
-
+import { cart } from "../data/cart";//  .. mean  passing the above file, / mean enter a file
 // const products = [{
 //     image: 'images/products/athletic-cotton-socks-6-pairs.jpg', 
 //     name:'Black and Gray Athletic Cotton Socks - 6 Pairs',
