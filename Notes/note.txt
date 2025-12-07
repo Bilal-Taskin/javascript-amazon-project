@@ -1,3 +1,9 @@
 1-) Git => Technology track changes in our code. Assume we make some changes in our code, but then we realise that we have a mistake. We want to undo our changes, how we remember all the code that I in different files, so this point Git help us. 
 
 first install git, the config user name and email, then save the changes into git
+
+
+2-) 3 Main ide of .JS
+    1 = Save data
+    2 = Generate Html
+    3 = Make it interactive
