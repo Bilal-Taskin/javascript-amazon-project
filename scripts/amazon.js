@@ -86,7 +86,8 @@ products.forEach((product)=>{
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart"
+          data-product-id = "${product.id}">
             Add to Cart
           </button>
         </div>`;
@@ -95,8 +96,45 @@ products.forEach((product)=>{
 });
 
 
-console.log(ProductsHtml);
+
 
 
 document.querySelector('.js-product-grid').
 innerHTML = ProductsHtml;
+
+//we make interavtive 'add' button
+document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
+    button.addEventListener('click', ()=>{
+       //rigt now we  have a problem that is how we know which produc added to basket. To sove this  problwm we use data attributes
+       //dataset property basically gives us all the data attributes
+       //    console.log(button.dataset.productName);
+       const productId = button.dataset.productId;  
+       
+       //then we have another problem here. We need to check product which is we added to basket is already added to basket or not. if it is in the basket we need to increase it's quantitiy, if it's not  add to basket
+        
+       let matchingItem;
+         cart.forEach(item    => {
+            if(item.productId === productId /*data attriubtes writng by using kebab case in html codes, but here we use camel case*/){
+                    matchingItem = item; 
+            }
+
+       });
+
+
+
+       if(matchingItem){
+        matchingItem.quantity +=1;
+       }
+       else{
+         cart.push({
+        productId: productId,
+            quantity: 1
+       });
+       }
+
+      
+       console.log(cart);
+
+       
+    });
+});

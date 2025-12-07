@@ -2,8 +2,15 @@
 
 first install git, the config user name and email, then save the changes into git
 
+for check git version history we use timline  window which is bottom side of explorer. 
+
 
 2-) 3 Main ide of .JS
     1 = Save data
     2 = Generate Html
     3 = Make it interactive
+
+
+3-) Data attributtes:
+- is just an html attribute (name=value)
+- data attribute stars with data (data-product-id  = id)
