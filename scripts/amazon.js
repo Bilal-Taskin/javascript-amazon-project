@@ -40,11 +40,6 @@ import { products } from "../data/products.js";
 // }
 // ]; 
 
-
-
-
-
-
 let ProductsHtml ='';
 
 //before we create products list in current .js file. Now we are taking products form another (data/products.js) .js files
@@ -128,7 +123,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
 
        //calculate total product in basket
        
-      updateCartQuantity();
+        updateCartQuantity();
  
     });
 });
