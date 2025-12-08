@@ -1,6 +1,7 @@
 
 import { cart, addToCart} from "../data/cart.js";//  .. mean  passing the above file, / mean enter a file
 import { products } from "../data/products.js";
+import { formatCurrency } from './utils/money.js';
 
 // const products = [{
 //     image: 'images/products/athletic-cotton-socks-6-pairs.jpg', 
@@ -63,7 +64,7 @@ products.forEach((product)=>{
           </div>
 
           <div class="product-price">
-            ${(product.priceCents/100).toFixed(2)/*tofixed metohodu virgğlden sonra kaç basamak göstermek istesiğimizi belirtir*/} 
+            ${formatCurrency(product.priceCents/100)/*tofixed metohodu virgğlden sonra kaç basamak göstermek istesiğimizi belirtir*/} 
           </div>
 
           <div class="product-quantity-container">
