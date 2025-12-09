@@ -59,3 +59,18 @@ if(cartItem.productId !== productId){
 cart = newCart;
 saveToStorage();
 }
+
+
+export function updateDeliveryOption(productId, deliveryOptionId){
+    let matchingItem;
+            
+    cart.forEach(cartItem => {
+                if(cartItem.productId === productId /*data attriubtes writing by using kebab case in html codes, but here we use camel case*/){
+                        matchingItem = cartItem; 
+                }
+
+          });
+
+          matchingItem.deliveryOptionId = deliveryOptionId;
+          saveToStorage();
+}
