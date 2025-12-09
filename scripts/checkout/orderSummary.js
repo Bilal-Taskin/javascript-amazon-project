@@ -5,7 +5,10 @@ import{hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; //without {} syntax name is defaut export. we can use it when we only want to export 1 thing. Each file can only   have 1 default export. İn this exapmle dayjs libraries only export one thing and thi is dayjs function 
 
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 hello();
+
+
 
 
 const today = dayjs(); //bugünün değerini getiren foksiyon 
@@ -130,14 +133,19 @@ export function renderOrderSummary(){
 
           link.addEventListener('click', ()=>{
               const productId = link.dataset.productId;   
+              
               //console.log(productId);
+              
               removeFromCart(productId);
+              
               //console.log(cart);
               
               //update html after delete operation
+              
               const container = document.querySelector(`.js-cart-item-container-${productId}`);
               console.log(container);
               container.remove();
+              renderPaymentSummary();//update amount of price for each remove operation.
           });
           });
 
@@ -150,6 +158,7 @@ export function renderOrderSummary(){
               
               updateDeliveryOption(productId, deliveryOptionId);
               renderOrderSummary();
+              renderPaymentSummary();
             });
           });
 
