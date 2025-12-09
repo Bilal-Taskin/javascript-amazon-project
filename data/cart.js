@@ -1,6 +1,7 @@
 // import { products } from "./products.js";
 
 //sepete eklenen ürünleri burada böyle tutarak ve product.js'deki listeyi kuulanıp bu ürünlerin diğer detaylarını da erişibiliyoruz 
+
 export let cart = JSON.parse(localStorage.getItem('cart'));
 
 

@@ -1,10 +1,10 @@
 import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';//this syntax name is name export
-import { products } from '../../data/products.js';
+import { products, getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import{hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; //without {} syntax name is defaut export. we can use it when we only want to export 1 thing. Each file can only   have 1 default export. İn this exapmle dayjs libraries only export one thing and thi is dayjs function 
 
-import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 hello();
 
 
@@ -21,25 +21,17 @@ export function renderOrderSummary(){
 
               const productId = cartItem.productId;
               
-              let  matchingProduct;
+              const  matchingProduct = getProduct(productId);
               
-              products.forEach((product) => {
-                  if(product.id === productId){
-                      matchingProduct =product;
-                  }
-              });
+            
 
                 
               //hesaplanan tarih ile ürünün üstünde yazan tarihin eşleştirilmesi
               
               const deliveryOptionId=cartItem.deliveryOptionId;
-                let deliveryOption;
+                
 
-                deliveryOptions.forEach((option)=>{
-                  if(option.id === deliveryOptionId){
-                    deliveryOption = option
-                  }
-                });
+              const deliveryOption = getDeliveryOption(deliveryOptionId);
 
               const toDay = dayjs();
               deliveryOption.deliveryDays
