@@ -52,3 +52,10 @@ For our project we will use Day.js libraries to choose delivery date our orders.
 
 
 localStorage.clear();
+
+
+5-) Testing
+
+Manuel Testing: Directşy open program and try everything work correctly. But in this techniq hard to test every situation and also it take a lot of time and effort. Addidtonaly retest is too hard for manurl testing. 
+
+Automated Testing:Means using code to test code. We create a html file to run our test js codes.
