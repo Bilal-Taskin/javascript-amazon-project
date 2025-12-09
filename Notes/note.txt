@@ -42,3 +42,13 @@ Benefites of modules:
 extra => ( import  * as aaa file name  from filepath ) give us the the properties and function in the filse as a object aaa.functionName)
 
 2: dont' worry about order of  files, so better ways of organization for projects
+
+
+4-) We can add external libraries to our project
+=> <script src="https://unpkg.com/supersimpledev@1.0.1/hello.js"></script> gibi.
+
+Definition: External libraries let us share code. it provide same time and duplication work.
+For our project we will use Day.js libraries to choose delivery date our orders.  We leran from google that how we use dayjs libraries(dayjs documentation)
+
+
+localStorage.clear();
