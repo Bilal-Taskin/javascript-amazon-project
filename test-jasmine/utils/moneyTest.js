@@ -1,8 +1,8 @@
-import {formatCurrency} from '../scripts/utils/money.js'
+import {formatCurrency} from '../../scripts/utils/money.js'
 
 //içerik olarak moneyTest.js dosyası ile aynı fonksiyonların ne işe yaradaığına oraadn bakabiliriz
 describe('test suit: Format currency',  ()=>{
-    it('convert cent into dollar', ()=>{
+    it('convert cent into dollar', ()=>{ //expect gives us a object
         expect(formatCurrency(2095)).toEqual('20.95');
     });
 
@@ -12,5 +12,6 @@ describe('test suit: Format currency',  ()=>{
 
      it('rouds up to the nearest sent', ()=>{
         expect(formatCurrency(2000.5)).toEqual('20.01');
+        
     });
 });

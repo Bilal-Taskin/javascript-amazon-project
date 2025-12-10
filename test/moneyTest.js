@@ -1,4 +1,4 @@
-import{formatCurrency} from '../scripts/utils/money.js';
+import{formatCurrency} from '../../scripts/utils/money.js';
 
 //how many test casses can we have.Two type test cases we can have.
 // 1= Basic Test Cases: Just testing cod work or not.
