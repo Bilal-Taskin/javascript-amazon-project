@@ -58,4 +58,6 @@ localStorage.clear();
 
 Manuel Testing: Directşy open program and try everything work correctly. But in this techniq hard to test every situation and also it take a lot of time and effort. Addidtonaly retest is too hard for manurl testing. 
 
-Automated Testing:Means using code to test code. We create a html file to run our test js codes.
+Automated Testing: Means using code to test code. We create a html file to run our test js codes.
+
+Testing-Frameworks: external libraries that help us write test easier. We will use very populer test framework Jasmine. 
