@@ -1,5 +1,6 @@
 import{addToCart, cart, loadFromStorage, updateDeliveryOption} from '../../data/cart.js';
 
+//aşağıdaki testler yalnızca bir fonksiyonun işlevselliğini kontrol ettiği için bunlara birim est denir. Birden fazla fonksiyonu içinde barındırdan bir elemanın, örenğin bir sayfanın çalışmasını, test etmek i.in integration test kullanılır.
 describe('test suite: addToCart',()=>{
 
     it('adds and existing product to the cart', ()=>{
