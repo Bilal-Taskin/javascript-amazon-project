@@ -61,3 +61,8 @@ Manuel Testing: Directşy open program and try everything work correctly. But in
 Automated Testing: Means using code to test code. We create a html file to run our test js codes.
 
 Testing-Frameworks: external libraries that help us write test easier. We will use very populer test framework Jasmine. 
+
+
+6-) OOP 
+
+İt is a style of programing. Organizide cod into objects
