@@ -1,3 +1,5 @@
+
+import{formatCurrency} from '../scripts/utils/money.js'
 export function getProduct(productId){
   let matchingProduct;
   products.forEach((product)=>{
@@ -7,6 +9,38 @@ export function getProduct(productId){
   })
   return matchingProduct;
 }
+
+class Products {
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+  
+
+  constructor(productDetails){
+    this.id = productDetails.id;
+    this.image=productDetails.image;
+    this.name = productDetails.name;
+    this.priceCents=productDetails.priceCents;
+    this.rating=productDetails.rating;
+    }
+
+    getStarsUrl(){
+      return `images/ratings/rating-${this.rating.stars * 10}.png`
+    }
+    
+    getPrice(){
+      return `$${formatCurrency(this.priceCents)}`
+    }
+    
+
+
+}
+
+
+
+  console.log(product1);
 
 export const products = [
   {
@@ -23,7 +57,8 @@ export const products = [
       "sports",
       "apparel"
     ]
-  },
+  }
+  ,
   {
     id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
     image: "images/products/intermediate-composite-basketball.jpg",
@@ -667,4 +702,10 @@ export const products = [
       "mens"
     ]
   }
-];
+].map((productDetails)=>{
+
+  return new Products(productDetails); // this result it going to be put insdie new array whihch is consisit of instances.
+
+ });
+
+ console.log(products);
