@@ -42,9 +42,6 @@ class Products {
 
  
 
-
-
-
 class  Clothing extends Products // inheritance keyword is extends
 {
   sizeChartLink;
@@ -61,8 +58,6 @@ return `
 }
 
 }
-
-
 
 
 
@@ -91,6 +86,31 @@ console.log(tshirt);
 
 console.log(tshirt.getPrice());
 
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+*/
+
+
+/*
+console.log(this);
+
+const object2 = { this snap gives us undefined, because there is no objetc pointo to this 
+  a:2,
+  b:this.a
+}
+
+*/
+
+/*
+function logThis(){
+  console.log(this);//we can change "this" to whatever we want by using call(). Call run the function and we can set the value 
+}
+logThis();
+logThis.call('hello');
+check the screen shoot for other details about the topic
+*/
 
 export const products = [
   {
