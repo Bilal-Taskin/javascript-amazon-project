@@ -82,6 +82,9 @@ products.forEach((product)=>{
             </select>
           </div>
 
+
+          ${product.extraInfoHtml()/*currently  only the clothing class has this metohde. if it's just a regular product it's not to have this metohe and it'sgoing to cause error to fix the we are also create this methode in product class */}
+
           <div class="product-spacer"></div>
 
           <div class="added-to-cart">

@@ -34,13 +34,63 @@ class Products {
       return `$${formatCurrency(this.priceCents)}`
     }
     
+    extraInfoHtml(){
+      return '';
+    }
 
+}
+
+ 
+
+
+
+
+class  Clothing extends Products // inheritance keyword is extends
+{
+  sizeChartLink;
+  constructor(productDetails){
+    super(productDetails);//super  keyword basically calls parents class consturctor. If dont create constructor odf chil class, default it will use parent class constructor.
+    this.sizeChartLink = productDetails.sizeChartLink;
+  }
+  
+extraInfoHtml(){
+// super.extraInfoHtml(); int his way we can access the extraInfoHtml in the base class. 
+return `
+<a href="${this.sizeChartLink}" target="_blank">Size Chart</a>
+`;   
+}
 
 }
 
 
 
-  console.log(product1);
+
+
+const tshirt = new Clothing(
+{
+    id: "83d4ca15-0f35-48f5-b7a3-1ea210004f2e",
+    image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
+    name: "Adults Plain Cotton T-Shirt - 2 Pack",
+    rating: {
+      stars: 4.5,
+      count: 56
+    },
+    priceCents: 799,
+    keywords: [
+      "tshirts",
+      "apparel",
+      "mens"
+    ],
+    type: "clothing", //discriminator propert. It tell us which class we should convert this.
+    sizeChartLink: "images/clothing-size-chart.png"
+  }
+
+);
+
+console.log(tshirt);
+
+console.log(tshirt.getPrice());
+
 
 export const products = [
   {
@@ -704,8 +754,11 @@ export const products = [
   }
 ].map((productDetails)=>{
 
+  if(productDetails.type === 'clothing'){
+    return new Clothing(productDetails);
+  }
+
   return new Products(productDetails); // this result it going to be put insdie new array whihch is consisit of instances.
 
  });
 
- console.log(products);
