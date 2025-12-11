@@ -65,4 +65,6 @@ Testing-Frameworks: external libraries that help us write test easier. We will u
 
 6-) OOP 
 
-İt is a style of programing. Organizide cod into objects
+It is a style of programing. Organizide cod into objects
+
+Clas is object generator
