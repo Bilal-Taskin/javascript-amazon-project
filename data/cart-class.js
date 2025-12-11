@@ -1,17 +1,17 @@
 class Cart{
     cartItems;
-    localStorageKey;
+    #localStorageKey;//# mean is private
 
     constructor(localStorageKey){
         this.localStorageKey = localStorageKey;
-        this.loadFromStorage();
+        this.#loadFromStorage();
         
     }
 
 
-    loadFromStorage(){
+   #loadFromStorage(){
     //cart.cartItems = JSON.parse(localStorage.getItem('cart')); kullanımı yerine aşağıdaki kullanım yapılmıştır
-        this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey));
+        this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
 
             if(!this.cartItems){
@@ -31,7 +31,7 @@ class Cart{
    }
 
    saveToStorage(){
-    localStorage.setItem(this.localStorageKey,JSON.stringify(this.cartItems))//set item just store string
+    localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItems))//set item just store string
    }
 
    addToCart(productId){
@@ -94,6 +94,7 @@ const bussinesCart = new Cart('cart-business');
 
 console.log(cart);
 console.log(bussinesCart);
+
 
 console.log(bussinesCart instanceof Cart);//check the which instance is created from which class 
 
