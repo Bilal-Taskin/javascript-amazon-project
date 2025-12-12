@@ -1,6 +1,6 @@
 
 import { cart, addToCart} from "../data/cart.js";//  .. mean  passing the above file, / mean enter a file
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import { formatCurrency } from './utils/money.js';
 
 // const products = [{
@@ -41,93 +41,115 @@ import { formatCurrency } from './utils/money.js';
 // }
 // ]; 
 
-let ProductsHtml ='';
+loadProducts(renderProductsGrid); // http request is  asynchronous, so loadProduct send a request to backend but it take time for the request to travless across the internet to backend and to travel back so here it will just send the request  and at the next lines has not loaded yet so products array is still empty and when we run this code with an empty array the page will be empty. 
 
-//before we create products list in current .js file. Now we are taking products form another (data/products.js) .js files
-products.forEach((product)=>{
-    ProductsHtml  += `<div class="product-container">
-          <div class="product-image-container">
-            <img class="product-image"
-              src="${product.image}">
-          </div>
+//To solve this problem we need to wait to wait httprequest finish first and for the response to come back and the we are going to run the rest of codes. To make that, we create renderProductsGrid and then we take it loadProducts as a parameter. This technique name is call back: a function to run in the future.
 
-          <div class="product-name limit-text-to-2-lines">
-            ${product.name}
-          </div>
+//summary
+//order of run
+/*
+load product(renderProductsGrid){
 
-          <div class="product-rating-container">
-            <img class="product-rating-stars"
-              src="${product.getStarsUrl()}">
-            <div class="product-rating-count link-primary">
-              ${product.rating.count}
-            </div>
-          </div>
+....
+....
+....
 
-          <div class="product-price">
-            ${product.getPrice()} 
-          </div>
-
-          <div class="product-quantity-container">
-            <select>
-              <option selected value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-              <option value="6">6</option>
-              <option value="7">7</option>
-              <option value="8">8</option>
-              <option value="9">9</option>
-              <option value="10">10</option>
-            </select>
-          </div>
-
-
-          ${product.extraInfoHtml()/*currently  only the clothing class has this metohde. if it's just a regular product it's not to have this metohe and it'sgoing to cause error to fix the we are also create this methode in product class */}
-
-          <div class="product-spacer"></div>
-
-          <div class="added-to-cart">
-            <img src="images/icons/checkmark.png">
-            Added
-          </div>
-
-          <button class="add-to-cart-button button-primary js-add-to-cart"
-          data-product-id = "${product.id}">
-            Add to Cart
-          </button>
-        </div>`;
-});
-
- 
-document.querySelector('.js-product-grid').
-innerHTML = ProductsHtml;
-
-//bu fonksiyon web sayfasını güncelledeiği için burad akalması daha doğru. Product.js ye almıyoruz
-function updateCartQuantity(){
-     let cartQuantity=0;
-      
-       cart.forEach((Item)=>{
-        cartQuantity += Item.quantity;
-       })
-        document.querySelector('.js-car-quantity').innerHTML = cartQuantity;
+renderProductsGrid();
 }
+*/
 
-//we make interavtive 'add' button
-document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
-    button.addEventListener('click', ()=>{
-       //rigt now we  have a problem that is how we know which produc added to basket. To sove this  problwm we use data attributes
-       //dataset property basically gives us all the data attributes
-       //    console.log(button.dataset.productName);
-       const productId = button.dataset.productId;  
-       
-       //then we have another problem here. We need to check product which is we added to basket is already added to basket or not. if it is in the basket we need to increase it's quantitiy, if it's not  add to basket. Into adtoCart Function.
-        
-        addToCart(productId);    
 
-       //calculate total product in basket
-       
-        updateCartQuantity();
- 
+
+function renderProductsGrid(){
+
+    let ProductsHtml ='';
+
+    //before we create products list in current .js file. Now we are taking products form another (data/products.js) .js files
+    products.forEach((product)=>{
+        ProductsHtml  += `<div class="product-container">
+              <div class="product-image-container">
+                <img class="product-image"
+                  src="${product.image}">
+              </div>
+
+              <div class="product-name limit-text-to-2-lines">
+                ${product.name}
+              </div>
+
+              <div class="product-rating-container">
+                <img class="product-rating-stars"
+                  src="${product.getStarsUrl()}">
+                <div class="product-rating-count link-primary">
+                  ${product.rating.count}
+                </div>
+              </div>
+
+              <div class="product-price">
+                ${product.getPrice()} 
+              </div>
+
+              <div class="product-quantity-container">
+                <select>
+                  <option selected value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+
+
+              ${product.extraInfoHtml()/*currently  only the clothing class has this metohde. if it's just a regular product it's not to have this metohe and it'sgoing to cause error to fix the we are also create this methode in product class */}
+
+              <div class="product-spacer"></div>
+
+              <div class="added-to-cart">
+                <img src="images/icons/checkmark.png">
+                Added
+              </div>
+
+              <button class="add-to-cart-button button-primary js-add-to-cart"
+              data-product-id = "${product.id}">
+                Add to Cart
+              </button>
+            </div>`;
     });
-});
+
+    
+    document.querySelector('.js-product-grid').
+    innerHTML = ProductsHtml;
+
+    //bu fonksiyon web sayfasını güncelledeiği için burad akalması daha doğru. Product.js ye almıyoruz
+    function updateCartQuantity(){
+        let cartQuantity=0;
+          
+          cart.forEach((Item)=>{
+            cartQuantity += Item.quantity;
+          })
+            document.querySelector('.js-car-quantity').innerHTML = cartQuantity;
+    }
+
+    //we make interavtive 'add' button
+    document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
+        button.addEventListener('click', ()=>{
+          //rigt now we  have a problem that is how we know which produc added to basket. To sove this  problwm we use data attributes
+          //dataset property basically gives us all the data attributes
+          //    console.log(button.dataset.productName);
+          const productId = button.dataset.productId;  
+          
+          //then we have another problem here. We need to check product which is we added to basket is already added to basket or not. if it is in the basket we need to increase it's quantitiy, if it's not  add to basket. Into adtoCart Function.
+            
+            addToCart(productId);    
+
+          //calculate total product in basket
+          
+            updateCartQuantity();
+    
+        });
+    });
+}
