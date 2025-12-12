@@ -18,16 +18,29 @@ function loadPage(){
 
 //asyn makes a function return a promise. Whats is the point of this feature? Async let us use await. Await let us wait for a promises to finish, before going to the next line.
 async function loadPage(){
-    
+    //we can use try/catch to catch normal code not async
+  try{
+
+    //throw create a new error or it thrpw an error catch a later
+    //throw 'error1'; // when we getting eror it is going to skip the rest of the code inside these scope.  And it is going to straight into catch
+
 
     await loadProductsFetch();//await let us write async code like normal code. We can use await only in async function 
-     
-    await new Promise((resolve)=>{
+    const value =  await new Promise((resolve, reject)=>{
+        //throw 'error2';
        loadCart(()=>{
-       resolve();
+        //this functiom run in the future, sı we cant use throw in the function because throw doesn't run in the futurw. İnsteade of throw we are gona use reject keyword to create error in the future.
+        //reject('error3');
+        resolve('value3');
         });
     });
 
+   } catch (error){
+        console.log('Error. Try again later');
+   }
+    
+
+    
      renderOrderSummary();
      renderPaymentSummary(); 
 

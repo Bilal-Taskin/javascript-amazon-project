@@ -142,9 +142,13 @@ check the screen shoot for other details about the topic
     });
         console.log('load products');
        
-   });
+   })/*.catch((error)=>{
+     console.log('Error. Try again later');
+   })*/
    return promise;
   }
+
+  
 
   /*
   loadProductsFetch().then(()=>{
@@ -173,13 +177,18 @@ check the screen shoot for other details about the topic
 
     });
         console.log('load products');
-        fun();
+        //fun();
     });
+
+    xhr.addEventListener('error', ()=>{
+      console.log('Error. Try again later');
+    })
 
       xhr.open('Get', 'https://supersimplebackend.dev/products');// first parametres type of request, second parametre is url.
       xhr.send();
   }
 
+  loadProducts();
  
 
 
