@@ -101,5 +101,14 @@ another computer that manages the data of a website(watch supersimpledev how pro
 
     await: Can only be used inside asynchronous functions. It is placed before a Promise and makes the code wait until that Promise is fulfilled (either successful or unsuccessful).
 
-10-) We are gonna learn fetch
-    fetch() is the better way to make HTTP  requests
+10-) Fetch (Data Retrieval)
+
+Fetch is a modern JavaScript API (Application Programming Interface) used to make network requests (receiving/sending data over the internet).
+
+Definition and Purpose:
+Definition: It is the modern and standard way to make HTTP requests such as retrieving data from a server (GET) or sending data to a server (POST).
+
+Purpose: The fetch function always returns a Promise when called. This allows us to manage network requests using the Promise structure.
+
+11-) Async Await
+event better way to handle async code

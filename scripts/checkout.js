@@ -7,8 +7,39 @@ import { loadCart } from "../data/cart.js";
 
 
 
+/* async function loadPage is short cut of this function
+function loadPage(){
+    return new Promise((resolve)=>{
+        console.log('load page');
+        resolve();
+    })
+}
+*/
 
+//asyn makes a function return a promise. Whats is the point of this feature? Async let us use await. Await let us wait for a promises to finish, before going to the next line.
+async function loadPage(){
+    
+
+    await loadProductsFetch();//await let us write async code like normal code. We can use await only in async function 
+     
+    await new Promise((resolve)=>{
+       loadCart(()=>{
+       resolve();
+        });
+    });
+
+     renderOrderSummary();
+     renderPaymentSummary(); 
+
+    
+
+}
+loadPage();
+
+
+/*
 // we can run  multiple promisesat the same time. Promise.all() let us run multiple promises at the same time and wait for all of them to finish. It is going to way all of this promises be finish before going to the next step.
+
 Promise.all([
    loadProductsFetch(),
     new Promise((resolve)=>{
@@ -22,6 +53,7 @@ Promise.all([
     renderOrderSummary();
     renderPaymentSummary(); 
 });
+*/
 
 
 /*  
