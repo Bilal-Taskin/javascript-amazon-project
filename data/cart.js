@@ -83,3 +83,20 @@ export function updateDeliveryOption(productId, deliveryOptionId){
           matchingItem.deliveryOptionId = deliveryOptionId;
           saveToStorage();
 }
+
+export function loadCart(fun)// the fun can be any function such as a specific function, arrow function ect.
+{
+ 
+  //it provide to make a request to backend 
+  const xhr = new XMLHttpRequest()//this method is asynchronous
+  
+  xhr.addEventListener('load', ()=>{
+   console.log(xhr.response);
+  
+    
+    fun();
+});
+
+  xhr.open('Get', 'https://supersimplebackend.dev/cart');// first parametres type of request, second parametre is url.
+  xhr.send();
+}

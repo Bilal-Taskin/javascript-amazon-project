@@ -44,7 +44,7 @@ extra => ( import  * as aaa file name  from filepath ) give us the the propertie
 2: dont' worry about order of  files, so better ways of organization for projects
 
 
-4-) We can add external libraries to our project
+5-) We can add external libraries to our project
 => <script src="https://unpkg.com/supersimpledev@1.0.1/hello.js"></script> gibi.
 
 Definition: External libraries let us share code. it provide same time and duplication work.
@@ -54,7 +54,7 @@ For our project we will use Day.js libraries to choose delivery date our orders.
 localStorage.clear();
 
 
-5-) Testing
+6-) Testing
 
 Manuel Testing: Directşy open program and try everything work correctly. But in this techniq hard to test every situation and also it take a lot of time and effort. Addidtonaly retest is too hard for manurl testing. 
 
@@ -63,11 +63,40 @@ Automated Testing: Means using code to test code. We create a html file to run o
 Testing-Frameworks: external libraries that help us write test easier. We will use very populer test framework Jasmine. 
 
 
-6-) OOP 
+7-) OOP 
 
 It is a style of programing. Organizide cod into objects
 
 Clas is object generator
 
-7-) What is backend.
-another computer that manages the data of a website
+8-) What is backend.
+another computer that manages the data of a website(watch supersimpledev how programs work in internet video)
+
+9-)
+    9.1 => What is Asynchronous Coding?
+    Normally, JavaScript code runs line by line and sequentially (synchronously). However, some operations (network requests, file reading/writing, timers) can take a long time. If you wait for these operations to finish, your application will crash and the user interface will freeze.
+    Asynchronous coding starts these lengthy processes in the background, allowing the main code to continue running. When the process is complete, the result is passed to the main code via a callback function or, with more modern architectures (Promises, Async/Await).
+
+    9.2 =>  What are Promises?
+    A promise is essentially a placeholder for an operation that will be completed in the future. When an operation (e.g., retrieving data from a server) begins, a promise is immediately returned. This promise represents the current state of the operation and can be in one of three states:
+
+    pending: The operation has not yet been completed or rejected.
+
+    fulfilled: The operation completed successfully and returned a value.
+
+    rejected: The operation failed to complete due to an error.
+
+    Promises provide chaining methods to manage results:
+
+    .then(): Specifies what to do when the operation is successful (fulfilled).
+
+    .catch(): Specifies what to do when the operation fails (rejected).
+
+    .finally(): Specifies the code that will always run, whether the operation is successful or not.
+
+    9.3 => What is Async/Await?
+    Async/Await is essentially a syntactic sugar built on top of Promises, allowing you to write asynchronous code like synchronous code. In short, Async/Await is a cleaner and more readable way to use Promises.
+
+    async: Marking a function as asynchronous means that the function will always return a Promise.
+
+    await: Can only be used inside asynchronous functions. It is placed before a Promise and makes the code wait until that Promise is fulfilled (either successful or unsuccessful).

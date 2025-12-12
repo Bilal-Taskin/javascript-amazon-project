@@ -116,32 +116,32 @@ check the screen shoot for other details about the topic
  //load the products from the backend
  export let products = [];
 
-export function loadProducts(fun)// the fun can be any function such as a specific function, arrow function ect.
-{
- 
-  //it provide to make a request to backend 
-  const xhr = new XMLHttpRequest()//this method is asynchronous
+  export function loadProducts(fun)// the fun can be any function such as a specific function, arrow function ect.
+  {
   
-  xhr.addEventListener('load', ()=>{
-   
-  products=JSON.parse(xhr.response).map((productDetails)=>{
+    //it provide to make a request to backend 
+    const xhr = new XMLHttpRequest()//this method is asynchronous
+    
+    xhr.addEventListener('load', ()=>{
+    
+    products=JSON.parse(xhr.response).map((productDetails)=>{
 
-  if(productDetails.type === 'clothing'){
-   
-     return new Clothing(productDetails);
-  
+    if(productDetails.type === 'clothing'){
+    
+      return new Clothing(productDetails);
+    
+    }
+
+    return new Products(productDetails); // this result it going to be put insdie new array whihch is consisit of instances.
+
+  });
+      console.log('load products');
+      fun();
+  });
+
+    xhr.open('Get', 'https://supersimplebackend.dev/products');// first parametres type of request, second parametre is url.
+    xhr.send();
   }
-
-  return new Products(productDetails); // this result it going to be put insdie new array whihch is consisit of instances.
-
- });
-    console.log('load products');
-    fun();
-});
-
-  xhr.open('Get', 'https://supersimplebackend.dev/products');// first parametres type of request, second parametre is url.
-  xhr.send();
-}
 
 
 
