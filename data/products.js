@@ -116,32 +116,71 @@ check the screen shoot for other details about the topic
  //load the products from the backend
  export let products = [];
 
+  
+  //Fetch let us make request to the backend but fetch uses promise for response . 
+  export function loadProductsFetch(){
+   //Fetch make http request just like const xhr = new XMLHttpRequest()
+   // fetch default request ype is get
+   const promise = fetch(
+    'https://supersimplebackend.dev/products'
+  ).then((response)=>{
+   
+    // console.log(response);
+
+    return response.json();//this gve us json or the data attached the response and this is asyn so this return  promise. We neede to wait this promise to finish before we continue to the next step.
+   }).then((productsData)=>{
+       products = productsData.map((productDetails)=>{
+
+      if(productDetails.type === 'clothing'){
+      
+        return new Clothing(productDetails);
+      
+      }
+
+      return new Products(productDetails); // this result it going to be put insdie new array whihch is consisit of instances.
+
+    });
+        console.log('load products');
+       
+   });
+   return promise;
+  }
+
+  /*
+  loadProductsFetch().then(()=>{
+    console.log('next step');
+  });
+  */
+ 
+  //currently we we are using XML HTTP  request to make request to the backend.and this uses call back. 
+ 
   export function loadProducts(fun)// the fun can be any function such as a specific function, arrow function ect.
   {
-  
     //it provide to make a request to backend 
-    const xhr = new XMLHttpRequest()//this method is asynchronous
-    
-    xhr.addEventListener('load', ()=>{
-    
-    products=JSON.parse(xhr.response).map((productDetails)=>{
+      const xhr = new XMLHttpRequest()//this method is asynchronous
+      
+      xhr.addEventListener('load', ()=>{
+      
+      products=JSON.parse(xhr.response).map((productDetails)=>{
 
-    if(productDetails.type === 'clothing'){
-    
-      return new Clothing(productDetails);
-    
-    }
+      if(productDetails.type === 'clothing'){
+      
+        return new Clothing(productDetails);
+      
+      }
 
-    return new Products(productDetails); // this result it going to be put insdie new array whihch is consisit of instances.
+      return new Products(productDetails); // this result it going to be put insdie new array whihch is consisit of instances.
 
-  });
-      console.log('load products');
-      fun();
-  });
+    });
+        console.log('load products');
+        fun();
+    });
 
-    xhr.open('Get', 'https://supersimplebackend.dev/products');// first parametres type of request, second parametre is url.
-    xhr.send();
+      xhr.open('Get', 'https://supersimplebackend.dev/products');// first parametres type of request, second parametre is url.
+      xhr.send();
   }
+
+ 
 
 
 

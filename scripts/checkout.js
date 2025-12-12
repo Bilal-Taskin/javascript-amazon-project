@@ -1,6 +1,6 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
-import { loadProducts } from "../data/products.js";
+import { loadProducts, loadProductsFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 //import '../data/cart-class.js';
 //import '../data/backend-practice.js ';
@@ -10,11 +10,7 @@ import { loadCart } from "../data/cart.js";
 
 // we can run  multiple promisesat the same time. Promise.all() let us run multiple promises at the same time and wait for all of them to finish. It is going to way all of this promises be finish before going to the next step.
 Promise.all([
-    new Promise((resolve)=>{
-     loadProducts(()=>{
-     resolve('value1');
-    });  
-}),
+   loadProductsFetch(),
     new Promise((resolve)=>{
        loadCart(()=>{
        resolve();

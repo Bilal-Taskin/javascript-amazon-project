@@ -100,3 +100,6 @@ another computer that manages the data of a website(watch supersimpledev how pro
     async: Marking a function as asynchronous means that the function will always return a Promise.
 
     await: Can only be used inside asynchronous functions. It is placed before a Promise and makes the code wait until that Promise is fulfilled (either successful or unsuccessful).
+
+10-) We are gonna learn fetch
+    fetch() is the better way to make HTTP  requests
