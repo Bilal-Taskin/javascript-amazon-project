@@ -1,5 +1,6 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import{loadFromStorage, cart} from '../../data/cart.js';
+import { loadProducts } from "../../data/products.js";
 
 //2 thing we check. How the page looks and how the page behaves.
 
@@ -16,6 +17,14 @@ describe('test suit: renderOrderSummary', ()=>{
         //BeforeAll = runs code before all tests
         //AfterAll = runs code after all  test
         
+
+    // jasmine has a feature for waiting for some code to finish called a done() function. done let us control when  to go to next step
+    beforeAll((done)=>{
+        loadProducts(()=>{
+            done();
+        });
+        
+    });
 
 
     beforeEach(()=>{
