@@ -68,3 +68,6 @@ Testing-Frameworks: external libraries that help us write test easier. We will u
 It is a style of programing. Organizide cod into objects
 
 Clas is object generator
+
+7-) What is backend.
+another computer that manages the data of a website
